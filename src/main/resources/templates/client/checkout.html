@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thanh toán</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="container">
+<h1>Thông tin thanh toán</h1>
+<a th:href="@{/cart}">Quay lại giỏ hàng</a>
+
+<form th:action="@{/checkout}" th:object="${checkoutForm}" method="post">
+    <div>
+        <label>Họ tên</label>
+        <input type="text" th:field="*{fullName}">
+        <small th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}" style="color: red"></small>
+    </div>
+    <div>
+        <label>Email</label>
+        <input type="email" th:field="*{email}">
+        <small th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color: red"></small>
+    </div>
+    <div>
+        <label>Số điện thoại</label>
+        <input type="text" th:field="*{phone}">
+        <small th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}" style="color: red"></small>
+    </div>
+    <div>
+        <label>Địa chỉ giao hàng</label>
+        <input type="text" th:field="*{address}">
+        <small th:if="${#fields.hasErrors('address')}" th:errors="*{address}" style="color: red"></small>
+    </div>
+    <button type="submit">Xác nhận đặt hàng</button>
+</form>
+</div>
+</body>
+</html>

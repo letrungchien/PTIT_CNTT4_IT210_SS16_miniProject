@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý sản phẩm</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="container">
+<h1>Quản lý sản phẩm</h1>
+<a th:href="@{/admin/categories}">Quản lý danh mục</a> |
+<a th:href="@{/admin/dashboard}">Dashboard</a>
+
+<p th:if="${successMessage}" th:text="${successMessage}" style="color: green"></p>
+
+<form th:action="@{/admin/products/save}" method="post" th:object="${productForm}">
+    <input type="hidden" th:field="*{id}">
+    <div>
+        <label>Tên sản phẩm</label>
+        <input type="text" th:field="*{name}" required>
+    </div>
+    <div>
+        <label>Mô tả</label>
+        <input type="text" th:field="*{description}">
+    </div>
+    <div>
+        <label>Giá</label>
+        <input type="number" step="0.01" th:field="*{price}" required>
+    </div>
+    <div>
+        <label>Tồn kho</label>
+        <input type="number" th:field="*{stock}" required>
+    </div>
+    <div>
+        <label>Danh mục</label>
+        <select name="categoryId" required>
+            <option value="">-- Chọn danh mục --</option>
+            <option th:each="category : ${categories}"
+                    th:value="${category.id}"
+                    th:text="${category.name}"
+                    th:selected="${productForm.category != null and productForm.category.id == category.id}">
+            </option>
+        </select>
+    </div>
+    <button type="submit">Lưu sản phẩm</button>
+</form>
+
+<table class="table">
+    <tr>
+        <th>ID</th>
+        <th>Tên</th>
+        <th>Danh mục</th>
+        <th>Giá</th>
+        <th>Tồn kho</th>
+        <th></th>
+    </tr>
+    <tr th:each="p : ${productPage.content}">
+        <td th:text="${p.id}"></td>
+        <td th:text="${p.name}"></td>
+        <td th:text="${p.category.name}"></td>
+        <td th:text="${p.price}"></td>
+        <td th:text="${p.stock}"></td>
+        <td>
+            <a th:href="@{'/admin/products/' + ${p.id}}">Sửa</a>
+            <form th:action="@{'/admin/products/' + ${p.id} + '/delete'}" method="post" style="display:inline">
+                <button type="submit">Xóa</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</div>
+</body>
+</html>

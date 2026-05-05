@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý danh mục</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="container">
+<h1>Quản lý danh mục</h1>
+<a th:href="@{/admin/products}">Quản lý sản phẩm</a> |
+<a th:href="@{/admin/dashboard}">Dashboard</a>
+
+<p th:if="${successMessage}" th:text="${successMessage}" style="color: green"></p>
+<p th:if="${errorMessage}" th:text="${errorMessage}" style="color: red"></p>
+
+<form th:action="@{/admin/categories/save}" method="post" th:object="${categoryForm}">
+    <input type="hidden" th:field="*{id}">
+    <div>
+        <label>Tên danh mục</label>
+        <input type="text" th:field="*{name}" required>
+    </div>
+    <div>
+        <label>Mô tả</label>
+        <input type="text" th:field="*{description}">
+    </div>
+    <button type="submit">Lưu danh mục</button>
+</form>
+
+<table class="table">
+    <tr>
+        <th>ID</th>
+        <th>Tên</th>
+        <th>Mô tả</th>
+        <th></th>
+    </tr>
+    <tr th:each="c : ${categories}">
+        <td th:text="${c.id}"></td>
+        <td th:text="${c.name}"></td>
+        <td th:text="${c.description}"></td>
+        <td>
+            <a th:href="@{'/admin/categories/' + ${c.id}}">Sửa</a>
+            <form th:action="@{'/admin/categories/' + ${c.id} + '/delete'}" method="post" style="display:inline">
+                <button type="submit">Xóa</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</div>
+</body>
+</html>
